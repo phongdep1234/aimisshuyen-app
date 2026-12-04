@@ -1,0 +1,8 @@
+android/build/
+android/*.apk
+ios/build/
+ios/*.xcodeproj
+ios/Payload/
+*.ipa
+icon-preview.png
+node_modules/

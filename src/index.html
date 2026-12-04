@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>AI Miss Huyền</title>
+<style>/*__CSS__*/</style>
+</head>
+<body>
+<header id="top">
+  <div class="brand"><span class="logo">AI</span><b>Miss Huyền</b></div>
+  <div id="topTitle"></div>
+  <button id="btnSettings" class="icon" aria-label="Cài đặt">⚙️</button>
+</header>
+
+<main>
+  <!-- HỎI ĐÁP -->
+  <section id="tab-chat" class="tab active">
+    <div class="subbar">
+      <button id="btnNewChat" class="ghost">＋ Cuộc trò chuyện mới</button>
+      <button id="btnHistory" class="ghost">🕘 Lịch sử</button>
+    </div>
+    <div id="msgs"></div>
+    <div id="composer">
+      <textarea id="chatInput" rows="1" placeholder="Hỏi Miss Huyền bất cứ điều gì…"></textarea>
+      <button id="btnSend" class="primary">Gửi</button>
+    </div>
+  </section>
+
+  <!-- ẢNH THÔNG BÁO -->
+  <section id="tab-notice" class="tab scroll">
+    <div class="card">
+      <div class="row3">
+        <label>Lớp<input id="nClass" placeholder="VD: 8A"></label>
+        <label>Ngày giao<input id="nDate"></label>
+        <label>Hạn nộp<input id="nDue" placeholder="VD: Thứ Hai 08/12"></label>
+      </div>
+      <label>Ghi nhanh bài tập (AI sẽ viết lại cho gọn, rõ)
+        <textarea id="nNotes" rows="4" placeholder="VD: lam bai 1 2 trang 25 SBT, hoc thuoc tu moi unit 5, chuan bi Skills 1"></textarea>
+      </label>
+      <button id="btnNoticeAI" class="primary wide">✨ AI soạn thông báo</button>
+    </div>
+
+    <div class="card">
+      <h3>Nội dung trên ảnh <small>(sửa trực tiếp được)</small></h3>
+      <label>Tiêu đề<input id="nTitle" value="BÀI TẬP VỀ NHÀ"></label>
+      <label>Các mục bài tập <small>(mỗi dòng một mục)</small>
+        <textarea id="nItems" rows="5"></textarea>
+      </label>
+      <label>Lời nhắn<textarea id="nNote" rows="2"></textarea></label>
+      <label>Chữ ký<input id="nSign"></label>
+      <div class="themes" id="nThemes"></div>
+    </div>
+
+    <canvas id="nCanvas" width="1080" height="1350"></canvas>
+    <div class="actions">
+      <button id="btnNoticeSave" class="primary">💾 Lưu ảnh</button>
+      <button id="btnNoticeShare" class="ghost">📤 Chia sẻ</button>
+    </div>
+  </section>
+
+  <!-- SOẠN ĐỀ -->
+  <section id="tab-exam" class="tab scroll">
+    <div class="card">
+      <label>Mô tả đề cần soạn (càng chi tiết càng tốt)
+        <textarea id="eDesc" rows="7" placeholder="VD: Đề kiểm tra 15 phút Tiếng Anh 8 Unit 5 (Global Success).&#10;Phần I: 10 câu trắc nghiệm ngữ pháp + từ vựng, 4 lựa chọn A–D.&#10;Phần II: 5 câu chia động từ (thì quá khứ đơn).&#10;Phần III: đọc đoạn văn khoảng 120 từ về lễ hội, 5 câu True/False.&#10;Mức độ: trung bình."></textarea>
+      </label>
+      <div class="opts">
+        <label class="inline">Cỡ chữ
+          <select id="eFont"><option>12</option><option selected>13</option><option>14</option></select>
+        </label>
+        <label class="check"><input type="checkbox" id="eNameLine" checked> Dòng họ tên, lớp</label>
+        <label class="check"><input type="checkbox" id="eKey" checked> Kèm đáp án cuối file</label>
+      </div>
+      <button id="btnExamAI" class="primary wide">✨ AI soạn đề</button>
+    </div>
+
+    <div class="card" id="eResultCard" hidden>
+      <div class="seg">
+        <button id="eViewPrev" class="on">Xem trước</button>
+        <button id="eViewEdit">Sửa chữ</button>
+      </div>
+      <div id="ePreview" class="paper"></div>
+      <textarea id="eText" rows="16" hidden></textarea>
+      <div class="refine">
+        <input id="eFix" placeholder="Yêu cầu sửa: VD thêm 5 câu, đổi câu 3 khó hơn…">
+        <button id="btnExamFix" class="ghost">AI sửa</button>
+      </div>
+      <label>Tên file<input id="eFile"></label>
+      <div class="actions">
+        <button id="btnExamDocx" class="primary">📄 Tạo file Word</button>
+        <button id="btnExamOpen" class="ghost" hidden>📂 Mở / Chia sẻ</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CÀI ĐẶT -->
+  <section id="tab-settings" class="tab scroll">
+    <div class="card">
+      <h3>Máy chủ AI (FreeLLMAPI)</h3>
+      <label>Địa chỉ máy chủ
+        <input id="sUrl" placeholder="VD: https://ten.trycloudflare.com hoặc http://192.168.31.10:3001" autocapitalize="off" autocorrect="off" spellcheck="false">
+      </label>
+      <label>API key (key chung trên trang Keys)
+        <input id="sKey" type="password" placeholder="freellmapi-…" autocapitalize="off" autocorrect="off" spellcheck="false">
+      </label>
+      <label>Model
+        <div class="refine"><input id="sModel" list="sModels" value="auto" autocapitalize="off" spellcheck="false"><button id="btnModels" class="ghost">Lấy danh sách</button></div>
+        <datalist id="sModels"></datalist>
+      </label>
+      <button id="btnTest" class="primary wide">🔌 Kiểm tra kết nối</button>
+      <p class="hint">Mẹo: để “auto” cho FreeLLMAPI tự chọn model còn lượt miễn phí. Địa chỉ dạng http://192.168… chỉ dùng được khi điện thoại chung Wi-Fi với máy chạy FreeLLMAPI.</p>
+    </div>
+    <div class="card">
+      <h3>Thông tin mặc định</h3>
+      <label>Tên trường (in ở đầu đề, để trống nếu không cần)<input id="sSchool" placeholder="VD: TRƯỜNG THCS …"></label>
+      <label>Chữ ký trên ảnh thông báo<input id="sSign" placeholder="Miss Huyền"></label>
+    </div>
+    <div class="card">
+      <button id="btnClearChats" class="danger wide">Xoá toàn bộ lịch sử hỏi đáp</button>
+    </div>
+    <p class="hint center">AI Miss Huyền · v1.0</p>
+  </section>
+</main>
+
+<nav id="tabs">
+  <button data-tab="chat" class="on"><i>💬</i><span>Hỏi đáp</span></button>
+  <button data-tab="notice"><i>🖼️</i><span>Ảnh thông báo</span></button>
+  <button data-tab="exam"><i>📝</i><span>Soạn đề</span></button>
+</nav>
+
+<div id="sheet" hidden>
+  <div class="sheet-body">
+    <div class="sheet-head"><b>Lịch sử hỏi đáp</b><button id="btnSheetClose" class="icon">✕</button></div>
+    <div id="historyList"></div>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>/*__JS__*/</script>
+</body>
+</html>
